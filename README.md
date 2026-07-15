@@ -1,0 +1,1 @@
+# synent-task8-Customer_Segmentation-naheelqunaibi
