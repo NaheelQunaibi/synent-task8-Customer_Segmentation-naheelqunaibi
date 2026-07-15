@@ -1,0 +1,26 @@
+0:00 - 0:30) Introduction
+
+"Hello everyone, and welcome back to our machine learning series. Today, we are tackling Task 6: Customer Segmentation. Our goal is to group mall customers based on their spending behavior. We'll be using the classic 'Mall Customers' dataset and applying the K-Means clustering algorithm. Specifically, we'll use two key features: annual income and spending score."
+
+(0:30 - 1:00) Data Overview & Preprocessing
+
+"First, we imported the dataset using KaggleHub. Looking at the data info, we have 200 entries with no missing values—great. We check the descriptive statistics and note a huge variation: income ranges from 15k to 137k, and spending ranges from 1 to 100.
+To prepare for modeling, we encoded the 'Gender' column into 0s and 1s, and we make sure to drop the 'CustomerID' column—it's just noise for our algorithm. Most importantly, we apply StandardScaler. This is critical because K-Means relies on Euclidean distance. Without scaling, the income values would completely dominate the distance calculations."
+
+(1:00 - 1:40) Finding the Optimal K
+
+"But how many customer segments should we create? To find out, we use the Elbow Method. We run K-Means for K values from 1 to 10, plotting the Sum of Squared Errors, or SSE. As we add more clusters, the SSE goes down. We look for the 'elbow'—the point where the curve flattens out. As you can see, the plot takes a sharp turn at K equals 5. After 5, the decrease in error is minimal. So, we confidently set K to 5."
+
+(1:40 - 2:30) Model Building & Validation
+
+"We initialize our K-Means model with 5 clusters and a fixed random state for reproducibility, then fit it to our scaled data. To be thorough, we calculate the Silhouette Score—which is about 0.55. This positive score confirms that our 5 clusters are reasonably well-separated. We assign the cluster labels to our original dataframe and, as a quick sanity check, we print the number of customers in each group. This helps us see if any segment is unusually small or large."
+
+(2:30 - 3:30) Visualizing Segments & Insights
+
+"Now for the fun part—visualization. We create a scatter plot with Annual Income on the X-axis and Spending Score on the Y-axis. The points are colored by their assigned cluster, and we overlay the red centroids as the cluster centers.
+Look at this! The separation is crystal clear. We have our 'Premium Spenders' in the top right, 'Aspirational Shoppers' in the top left, and 'Frugal Customers' in the bottom left. But the most interesting group is the 'Income-Rich, Spend-Shy' in the bottom right. They have the money, but we aren't capturing it. This is a huge opportunity for targeted upselling and cross-selling campaigns."
+
+(3:30 - 4:00) Conclusion
+
+"In conclusion, we successfully segmented the mall customers into 5 actionable groups. This isn't just about making plots; it provides the marketing team with a clear, data-driven roadmap. They can now design specific promotions, customize loyalty programs, and allocate resources efficiently. That wraps up our customer segmentation using K-Means. Thanks for watching, and see you in the next video!"
+
